@@ -1,0 +1,105 @@
+<%- include('../partials/header') %>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="card shadow-sm rounded-4 p-3 mb-4">
+      <form action="/posts" method="POST" enctype="multipart/form-data">
+        <textarea class="form-control border-0" name="text" rows="3" placeholder="What is happening?"></textarea>
+        <input type="file" name="media" class="form-control mt-3" />
+        <input type="text" name="hashtags" class="form-control mt-3" placeholder="hashtags, separated, by, commas" />
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <span class="text-muted">Share your mood, thoughts, or memories</span>
+          <button class="btn btn-primary">Post</button>
+        </div>
+      </form>
+    </div>
+
+    <% posts.forEach(function(post){ %>
+      <div class="card shadow-sm rounded-4 mb-4">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center gap-2">
+              <% if (post.user && post.user.profilePicture) { %>
+                <img src="<%= post.user.profilePicture %>" class="avatar" />
+              <% } else { %>
+                <div class="avatar bg-primary text-white d-flex align-items-center justify-content-center">U</div>
+              <% } %>
+              <div>
+                <h6 class="mb-0"><%= post.user ? post.user.fullName : 'User' %></h6>
+                <small class="text-muted">@<%= post.user ? post.user.username : '' %></small>
+              </div>
+            </div>
+            <% if (user && post.user && post.user._id.toString() === user.id) { %>
+              <div class="d-flex gap-2">
+                <form action="/posts/<%= post._id %>/delete" method="POST">
+                  <button class="btn btn-outline-danger btn-sm">Delete</button>
+                </form>
+              </div>
+            <% } %>
+          </div>
+          <p class="mt-3 mb-2"><%= post.text %></p>
+          <% if (post.image) { %>
+            <img src="<%= post.image %>" class="img-fluid rounded-3 mb-3" />
+          <% } %>
+          <% if (post.video) { %>
+            <video controls class="w-100 rounded-3 mb-3"><source src="<%= post.video %>" /></video>
+          <% } %>
+          <% if (post.hashtags && post.hashtags.length) { %>
+            <div class="mb-3">
+              <% post.hashtags.forEach(function(tag){ %>
+                <span class="badge bg-light text-primary me-1">#<%= tag %></span>
+              <% }) %>
+            </div>
+          <% } %>
+          <div class="d-flex gap-3 align-items-center">
+            <form action="/posts/<%= post._id %>/like" method="POST">
+              <button class="btn btn-outline-primary btn-sm"><i class="bi bi-heart"></i> <%= post.likes ? post.likes.length : 0 %></button>
+            </form>
+            <span class="text-muted"><i class="bi bi-chat"></i> <%= post.comments ? post.comments.length : 0 %></span>
+            <span class="text-muted"><%= new Date(post.createdAt).toLocaleString() %></span>
+          </div>
+          <div class="mt-3">
+            <form action="/posts/<%= post._id %>/comment" method="POST" class="input-group">
+              <input name="text" class="form-control" placeholder="Write a comment" required />
+              <button class="btn btn-outline-primary">Comment</button>
+            </form>
+            <% if (post.comments && post.comments.length) { %>
+              <% post.comments.forEach(function(comment){ %>
+                <div class="d-flex justify-content-between align-items-center mt-2 p-2 rounded bg-light">
+                  <div>
+                    <strong><%= comment.user ? comment.user.username : 'User' %></strong>
+                    <div><%= comment.text %></div>
+                  </div>
+                  <% if (user && comment.user && comment.user._id.toString() === user.id) { %>
+                    <form action="/comments/<%= comment._id %>/delete" method="POST">
+                      <button class="btn btn-link btn-sm text-danger">Delete</button>
+                    </form>
+                  <% } %>
+                </div>
+              <% }) %>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+  <div class="col-lg-4">
+    <div class="card shadow-sm rounded-4 p-3 mb-4">
+      <h5 class="fw-bold">Suggested users</h5>
+      <% suggestedUsers.forEach(function(suggested){ %>
+        <div class="d-flex justify-content-between align-items-center mt-3">
+          <div class="d-flex align-items-center gap-2">
+            <div class="avatar bg-secondary text-white d-flex align-items-center justify-content-center">S</div>
+            <div>
+              <div><%= suggested.fullName %></div>
+              <small class="text-muted">@<%= suggested.username %></small>
+            </div>
+          </div>
+          <form action="/follow/<%= suggested._id %>" method="POST">
+            <button class="btn btn-outline-primary btn-sm">Follow</button>
+          </form>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

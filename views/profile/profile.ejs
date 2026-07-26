@@ -1,0 +1,59 @@
+<%- include('../partials/header') %>
+<div class="card shadow-sm rounded-4 overflow-hidden">
+  <div class="bg-gradient-primary p-5 text-white">
+    <% if (profileUser.coverImage) { %>
+      <img src="<%= profileUser.coverImage %>" class="img-fluid rounded-3 mb-3" />
+    <% } %>
+    <div class="d-flex justify-content-between align-items-center">
+      <div>
+        <h2 class="fw-bold mb-1"><%= profileUser.fullName %></h2>
+        <p class="mb-0">@<%= profileUser.username %></p>
+      </div>
+      <div class="text-end">
+        <div><%= profileUser.followers.length %> Followers</div>
+        <div><%= profileUser.following.length %> Following</div>
+        <div><%= profileUser.posts.length %> Posts</div>
+      </div>
+    </div>
+  </div>
+  <div class="p-4">
+    <form action="/profile" method="POST" enctype="multipart/form-data" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label">Full Name</label>
+        <input name="fullName" class="form-control" value="<%= profileUser.fullName %>" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Username</label>
+        <input name="username" class="form-control" value="<%= profileUser.username %>" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Email</label>
+        <input name="email" class="form-control" value="<%= profileUser.email %>" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Bio</label>
+        <input name="bio" class="form-control" value="<%= profileUser.bio %>" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Profile Picture</label>
+        <input type="file" name="profilePicture" class="form-control" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Cover Image</label>
+        <input type="file" name="coverImage" class="form-control" />
+      </div>
+      <div class="col-12">
+        <button class="btn btn-primary">Save Profile</button>
+      </div>
+    </form>
+
+    <h4 class="mt-5 fw-bold">Your posts</h4>
+    <% posts.forEach(function(post){ %>
+      <div class="border rounded-3 p-3 mt-3">
+        <p><%= post.text %></p>
+        <small class="text-muted"><%= new Date(post.createdAt).toLocaleString() %></small>
+      </div>
+    <% }) %>
+  </div>
+</div>
+<%- include('../partials/footer') %>

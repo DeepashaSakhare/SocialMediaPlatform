@@ -1,0 +1,14 @@
+<%- include('../partials/header') %>
+<div class="card shadow-sm rounded-4 p-4">
+  <h3 class="fw-bold mb-4">Notifications</h3>
+  <% notifications.forEach(function(notification){ %>
+    <div class="border rounded-3 p-3 mb-3">
+      <div class="d-flex justify-content-between">
+        <strong><%= notification.sender ? notification.sender.fullName : 'Someone' %></strong>
+        <small class="text-muted"><%= new Date(notification.createdAt).toLocaleString() %></small>
+      </div>
+      <p class="mb-0 mt-2"><%= notification.message %></p>
+    </div>
+  <% }) %>
+</div>
+<%- include('../partials/footer') %>

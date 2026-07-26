@@ -1,0 +1,70 @@
+:root {
+  --primary: #2563eb;
+  --secondary: #f8fafc;
+  --accent: #0f172a;
+}
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
+  color: #14213d;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode {
+  background: linear-gradient(135deg, #0f172a 0%, #111827 100%);
+  color: #f8fafc;
+}
+
+body.dark-mode .card,
+body.dark-mode .navbar,
+body.dark-mode .form-control,
+body.dark-mode .btn-outline-primary,
+body.dark-mode .btn-outline-danger,
+body.dark-mode .btn-outline-light {
+  background: #1f2937;
+  color: #f8fafc;
+  border-color: #374151;
+}
+
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--primary), #60a5fa);
+}
+
+.card {
+  border: 0;
+  backdrop-filter: blur(14px);
+  background: rgba(255,255,255,0.9);
+}
+
+.btn-primary {
+  background: var(--primary);
+  border: 0;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.img-fluid, video {
+  max-height: 420px;
+  object-fit: cover;
+}
+
+.navbar-brand {
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}

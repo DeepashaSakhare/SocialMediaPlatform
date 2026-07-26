@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<div class="card shadow-sm rounded-4 p-4">
+  <h3 class="fw-bold mb-4">Trending posts</h3>
+  <% posts.forEach(function(post){ %>
+    <div class="border rounded-3 p-3 mb-3">
+      <div class="d-flex justify-content-between">
+        <strong><%= post.user ? post.user.fullName : 'User' %></strong>
+        <span class="text-muted">Likes: <%= post.likes ? post.likes.length : 0 %></span>
+      </div>
+      <p class="mt-2 mb-2"><%= post.text %></p>
+      <div class="text-muted small">Comments: <%= post.comments ? post.comments.length : 0 %> • <%= new Date(post.createdAt).toLocaleString() %></div>
+    </div>
+  <% }) %>
+</div>
+<%- include('../partials/footer') %>
